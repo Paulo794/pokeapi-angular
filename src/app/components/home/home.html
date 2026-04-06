@@ -1,0 +1,21 @@
+<div class="search-container">
+  <input type="text" placeholder="procurar o pokemon pelo o nome..." (keyup)="search($event)" />
+  <button>Procurar</button>
+</div>
+
+<section class="pokedex-grid">
+  @for (pokemon of pokemonsList; track pokemon.id) {
+  <article class="pokemon-card">
+    <img [src]="pokemon.imageUrl" [alt]="pokemon.name" />
+    <h2 class="pokemon-name">{{ pokemon.name }}</h2>
+    <div class="pokemon-details">
+      <span class="pokemon-id">Nº {{ pokemon.id }}</span>
+      <div class="pokemon-types">
+        @for (type of pokemon.types; track type.slot) {
+        <span [ngClass]="['type-tag', 'type-' + type.type.name]">{{ type.type.name }}</span>
+        }
+      </div>
+    </div>
+  </article>
+  }
+</section>
